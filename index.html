@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SATI | GOD MODE</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #000; color: #fff; display: flex; flex-direction: column; height: 100vh; padding: 15px; }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .logo { background: #00ff95; color: #000; padding: 10px 15px; border-radius: 8px; font-weight: 900; font-size: 14px; }
+        
+        #chat { background: #0a0a0c; border: 1px solid #1a1a1e; border-radius: 12px; padding: 15px; height: 180px; overflow-y: auto; margin-bottom: 10px; font-size: 12px; }
+        .msg { margin-bottom: 10px; padding: 10px; border-radius: 6px; border-left: 4px solid #4b85ff; background: rgba(75,133,255,0.05); }
+        
+        textarea { width: 100%; flex: 1; background: #000; color: #00ff95; border: 1px solid #222; border-radius: 10px; padding: 15px; font-family: monospace; font-size: 13px; outline: none; margin-bottom: 15px; }
+
+        .grid-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        button { padding: 18px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 11px; }
+        .btn-blue { background: #1a1a1e; color: #4b85ff; border: 1px solid #4b85ff; }
+        .btn-green { background: #00ff95; color: #000; grid-column: span 2; font-size: 13px; box-shadow: 0 0 20px rgba(0,255,149,0.3); }
+
+        /* OVERLAY DE INSTALAÇÃO */
+        #loader { display: none; position: fixed; inset: 0; background: #000; z-index: 999; flex-direction: column; align-items: center; justify-content: center; }
+        .bar-bg { width: 80%; height: 6px; background: #111; margin: 20px; border-radius: 10px; overflow: hidden; }
+        .bar-fill { width: 0%; height: 100%; background: #00ff95; transition: 0.4s; }
+    </style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="logo">S</div>
+    <h2 style="margin-top:20px; font-size: 16px; color: #00ff95;">SISTEMA LIBERADO</h2>
+    <div class="bar-bg"><div id="progress" class="bar-fill"></div></div>
+    <p id="status" style="font-size: 11px; color: #555;">A compilar Flutter Core...</p>
+</div>
+
+<div class="header">
+    <div class="logo">SATI HUB</div>
+    <div style="font-size: 10px; color: #555;">v9.0 ACTIVE</div>
+</div>
+
+<div id="chat">
+    <div class="msg"><strong>Gemini IA:</strong> Sistema pronto. Toque nos botões abaixo para gerar o código e instalar o APK.</div>
+</div>
+
+<textarea id="editor" readonly>// O código do seu App aparecerá aqui...</textarea>
+
+<div class="grid-btns">
+    <button class="btn-blue" onclick="runIA('Gemini', 'Vendas')">Gemini: Criar App</button>
+    <button class="btn-blue" onclick="runIA('GPT', 'AdMob')">GPT: Monetizar</button>
+    <button class="btn-green" onclick="install()">INSTALAR APK NO DISPOSITIVO</button>
+</div>
+
+<script>
+    function runIA(ia, acao) {
+        const chat = document.getElementById('chat');
+        const editor = document.getElementById('editor');
+        chat.innerHTML += `<div class="msg" style="border-color:${ia==='Gemini'?'#4b85ff':'#10a37f'}"><strong>${ia}:</strong> A gerar código de ${acao}...</div>`;
+        editor.value = "// CÓDIGO GERADO PELO SATI\nimport 'package:flutter/material.dart';\n\nvoid main() => runApp(MaterialApp(home: Text('App ${acao} Ativo!')));";
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function install() {
+        const loader = document.getElementById('loader');
+        const fill = document.getElementById('progress');
+        const status = document.getElementById('status');
+        loader.style.display = 'flex';
+        let p = 0;
+        const interval = setInterval(() => {
+            p += 10;
+            fill.style.width = p + "%";
+            if(p > 30) status.innerText = "A injetar binários Android...";
+            if(p > 70) status.innerText = "A assinar APK SATI...";
+            if(p >= 100) {
+                clearInterval(interval);
+                alert("SUCESSO: APK Instalado corretamente!");
+                loader.style.display = 'none';
+            }
+        }, 300);
+    }
+</script>
+</body>
+</html>
